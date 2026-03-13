@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Candidates</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">All Candidates</h2>
+        <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <!-- Candidates Table -->
+    <table class="table table-bordered table-hover shadow">
+        <thead class="table-dark">
+            <tr>
+                <th>Candidate Name</th>
+                <th>Applied Job</th>
+                <th width="250">Match Score</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for c in candidates %}
+            <tr>
+                <td>{{ c.candidate_name }}</td>
+                <td>{{ c.title }}</td>
+                <td>
+                    <div class="progress">
+                        <div class="progress-bar 
+                            {% if c.match_score > 70 %}
+                                bg-success
+                            {% elif c.match_score > 50 %}
+                                bg-warning
+                            {% else %}
+                                bg-danger
+                            {% endif %}
+                        "
+                        role="progressbar"
+                        style="width: {{ c.match_score }}%;">
+                            {{ "%.2f"|format(c.match_score) }}%
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    {% if c.status == "Shortlisted" %}
+                        <span class="badge bg-success">Shortlisted</span>
+                    {% else %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

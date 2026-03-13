@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Candidate Ranking</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #222;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ccc;
+            vertical-align: top;
+        }
+        .bar-container {
+            background: #ddd;
+            height: 22px;
+            width: 100%;
+            border-radius: 5px;
+        }
+        .bar {
+            height: 22px;
+            background: green;
+            text-align: center;
+            color: white;
+            border-radius: 5px;
+        }
+        .matched {
+            color: green;
+            font-weight: bold;
+        }
+        .missing {
+            color: red;
+            font-weight: bold;
+        }
+        .badge-shortlisted {
+            background: green;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        .badge-rejected {
+            background: red;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Candidate Ranking</h2>
+
+<table>
+    <tr>
+        <th>Name & Skills</th>
+        <th>Match Score</th>
+    </tr>
+
+    {% for r in results %}
+    <tr>
+        <td>
+            <strong>{{ r.candidate_name }}</strong>
+            <br><br>
+
+            <span class="matched">
+                Matched Skills:
+            </span>
+            {{ r.matched_skills if r.matched_skills else "None" }}
+
+            <br><br>
+
+            <span class="missing">
+                Missing Skills:
+            </span>
+            {{ r.missing_skills if r.missing_skills else "None" }}
+
+            <br><br>
+
+            {% if r.status == "Shortlisted" %}
+                <span class="badge-shortlisted">🟢 Shortlisted</span>
+            {% else %}
+                <span class="badge-rejected">🔴 Rejected</span>
+            {% endif %}
+
+        </td>
+
+        <td>
+            <div class="bar-container">
+                <div class="bar" style="width: {{ r.match_score }}%;">
+                    {{ "%.2f"|format(r.match_score) }}%
+                </div>
+            </div>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
